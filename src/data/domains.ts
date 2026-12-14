@@ -1,0 +1,18 @@
+export const domains = [
+  "Études générales",
+  "OPC",
+  "Ouvrages d'art",
+  "Béton armé",
+  "Aménagement",
+  "Charpente métallique",
+  "Expertise technique",
+  "Hydraulique urbaine",
+  "Conception",
+  "Fluides du bâtiment",
+  "Réhabilitation",
+  "Acoustique",
+  "Voirie & réseaux",
+  "AEP & assainissement",
+  "Calcul de structures",
+  "Courants forts et faibles",
+] as const;

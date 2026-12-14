@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Keep navigation in TanStack file-based routes; this stack owns route matching and metadata.
+- Keep business details and replaceable examples in `src/config` and `src/data`, separate from route markup.
+- Keep enquiry and recruitment forms client-only until a delivery service is selected; never imply a demo submission was sent.
+- Put shared site chrome in reusable `src/components` modules and brand styling in semantic tokens in `src/styles.css`.

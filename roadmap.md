@@ -1,0 +1,2 @@
+- [ ] Complete the French showcase website and verify the main visitor flows.
+- [ ] Add `public/sitemap.xml` after the public domain is known; no public domain is configured yet.
