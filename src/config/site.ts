@@ -1,12 +1,15 @@
 export const site = {
   name: "S.E.T.G.B MAROC",
+  siteUrl: "https://setgb-maroc.com",
   tagline: "Ingénierie - Conseil - Expertise",
   description:
-    "Bureau d'études techniques pluridisciplinaire à Fès : structure, lots techniques, VRD, assainissement, hydraulique et pilotage de projets.",
+    "Bureau d'études techniques pluridisciplinaire à Fès : structure, lots techniques, VRD, assainissement, hydraulique et pilotage de projets.",
   address: "42, Avenue Hassan II, 1er étage, Ville Nouvelle, Fès",
   city: "Fès",
   phones: ["+212 5 35 65 03 26", "+212 5 35 93 07 95"],
+  // Temporary: this is a landline. Replace it with the client's WhatsApp mobile number.
   whatsapp: "+212 5 35 65 03 26",
+  whatsappMessage: "Bonjour SETGB, je souhaite des informations sur un projet.",
   email: "setgb@setgb-maroc.com",
   serviceArea: ["Fès-Meknès", "Tout le Maroc"],
   hours: [
@@ -16,26 +19,41 @@ export const site = {
   ],
   // CONTENU EXEMPLE À REMPLACER — chiffres de présentation à valider par l'équipe.
   stats: [
-    { value: 9, suffix: "", label: "expertises complémentaires" },
-    { value: 7, suffix: "", label: "étapes clés de mission" },
-    { value: 4, suffix: "", label: "profils de partenaires" },
-    { value: 1, suffix: "", label: "fil conducteur : votre projet" },
+    { value: 150, suffix: "+", label: "projets étudiés" },
+    { value: 16, suffix: "", label: "domaines d'intervention" },
+    { value: 9, suffix: "", label: "expertises" },
+    { value: 100, suffix: "%", label: "approche pluridisciplinaire" },
   ],
   values: [
     {
       title: "Expérience",
-      description: "Une lecture globale des contraintes techniques, réglementaires et opérationnelles.",
+      description:
+        "Une lecture globale des contraintes techniques, réglementaires et opérationnelles.",
+      detail:
+        "Chaque projet s'inscrit dans un site, un budget, un cadre réglementaire et un calendrier. Nous lisons ces contraintes ensemble, dès le départ, pour proposer des solutions qui tiennent sur le papier comme sur le chantier.",
     },
     {
       title: "Sérieux",
-      description: "Des études structurées, des hypothèses explicites et des livrables exploitables.",
+      description:
+        "Des études structurées, des hypothèses explicites et des livrables exploitables.",
+      detail:
+        "Nos notes et nos plans énoncent clairement leurs hypothèses et leurs limites. Les entreprises savent quoi exécuter, le maître d'ouvrage sait ce qu'il valide, et les décisions restent traçables.",
     },
     {
       title: "Réactivité",
       description: "Un dialogue direct pour garder le projet lisible à chaque étape.",
+      detail:
+        "Une question de chantier n'attend pas la prochaine réunion. Nous privilégions les échanges directs avec l'architecte, les entreprises et le maître d'ouvrage afin de lever rapidement les points bloquants.",
     },
   ],
-  clientTypes: ["Maîtres d'ouvrage publics", "Promoteurs", "Architectes", "Entreprises de travaux"],
+  clientTypes: [
+    "Maîtres d'ouvrage publics",
+    "Collectivités territoriales",
+    "Promoteurs",
+    "Architectes",
+    "Entreprises de travaux",
+    "Particuliers",
+  ],
   method: [
     "Études préalables",
     "Faisabilité",
@@ -45,7 +63,13 @@ export const site = {
     "Coordination & pilotage",
     "Réception",
   ],
-} as const;
+  // Lines are hidden on the legal page while these are empty.
+  legal: { rc: "", ice: "" },
+  // Add { label: url } pairs when the official pages exist; nothing is rendered while empty.
+  socials: {} as Record<string, string>,
+};
 
+export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
+export const whatsappUrl = `https://wa.me/${site.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(site.whatsappMessage)}`;
 export const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`;
-export const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(site.address)}&output=embed`;
+export const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(site.address)}&hl=fr&output=embed`;

@@ -3,7 +3,9 @@ export type FormSubmission = {
   [field: string]: unknown;
 };
 
-// Frontend prototype only: this logs locally and does not transmit or persist visitor data.
+// TODO BEFORE GO-LIVE: no delivery service is connected yet. This only logs to the browser
+// console: nothing is transmitted or stored, even though the UI shows a success message.
+// Plug the e-mail/CRM delivery in here.
 export function submitForm(data: FormSubmission) {
-  console.info("Demande préparée (prototype, non transmise) :", data);
+  console.info("[submitForm] not transmitted:", data);
 }
