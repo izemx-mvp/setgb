@@ -10,33 +10,194 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DevisRouteImport } from './routes/devis'
+import { Route as DomainesRouteImport } from './routes/domaines'
+import { Route as LeBureauRouteImport } from './routes/le-bureau'
+import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
+import { Route as PolitiqueDeConfidentialiteRouteImport } from './routes/politique-de-confidentialite'
+import { Route as RecrutementRouteImport } from './routes/recrutement'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ExpertisesIndexRouteImport } from './routes/expertises/index'
+import { Route as ExpertisesSlugRouteImport } from './routes/expertises/$slug'
+import { Route as ReferencesIndexRouteImport } from './routes/references/index'
+import { Route as ReferencesSlugRouteImport } from './routes/references/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DevisRoute = DevisRouteImport.update({
+  id: '/devis',
+  path: '/devis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DomainesRoute = DomainesRouteImport.update({
+  id: '/domaines',
+  path: '/domaines',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeBureauRoute = LeBureauRouteImport.update({
+  id: '/le-bureau',
+  path: '/le-bureau',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
+  id: '/mentions-legales',
+  path: '/mentions-legales',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PolitiqueDeConfidentialiteRoute =
+  PolitiqueDeConfidentialiteRouteImport.update({
+    id: '/politique-de-confidentialite',
+    path: '/politique-de-confidentialite',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const RecrutementRoute = RecrutementRouteImport.update({
+  id: '/recrutement',
+  path: '/recrutement',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpertisesIndexRoute = ExpertisesIndexRouteImport.update({
+  id: '/expertises/',
+  path: '/expertises/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpertisesSlugRoute = ExpertisesSlugRouteImport.update({
+  id: '/expertises/$slug',
+  path: '/expertises/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferencesIndexRoute = ReferencesIndexRouteImport.update({
+  id: '/references/',
+  path: '/references/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferencesSlugRoute = ReferencesSlugRouteImport.update({
+  id: '/references/$slug',
+  path: '/references/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/devis': typeof DevisRoute
+  '/domaines': typeof DomainesRoute
+  '/le-bureau': typeof LeBureauRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
+  '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
+  '/recrutement': typeof RecrutementRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/expertises/$slug': typeof ExpertisesSlugRoute
+  '/references/$slug': typeof ReferencesSlugRoute
+  '/expertises/': typeof ExpertisesIndexRoute
+  '/references/': typeof ReferencesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/devis': typeof DevisRoute
+  '/domaines': typeof DomainesRoute
+  '/le-bureau': typeof LeBureauRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
+  '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
+  '/recrutement': typeof RecrutementRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/expertises/$slug': typeof ExpertisesSlugRoute
+  '/references/$slug': typeof ReferencesSlugRoute
+  '/expertises': typeof ExpertisesIndexRoute
+  '/references': typeof ReferencesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/devis': typeof DevisRoute
+  '/domaines': typeof DomainesRoute
+  '/le-bureau': typeof LeBureauRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
+  '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
+  '/recrutement': typeof RecrutementRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/expertises/$slug': typeof ExpertisesSlugRoute
+  '/references/$slug': typeof ReferencesSlugRoute
+  '/expertises/': typeof ExpertisesIndexRoute
+  '/references/': typeof ReferencesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/contact'
+    | '/devis'
+    | '/domaines'
+    | '/le-bureau'
+    | '/mentions-legales'
+    | '/politique-de-confidentialite'
+    | '/recrutement'
+    | '/sitemap.xml'
+    | '/expertises/$slug'
+    | '/references/$slug'
+    | '/expertises/'
+    | '/references/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/contact'
+    | '/devis'
+    | '/domaines'
+    | '/le-bureau'
+    | '/mentions-legales'
+    | '/politique-de-confidentialite'
+    | '/recrutement'
+    | '/sitemap.xml'
+    | '/expertises/$slug'
+    | '/references/$slug'
+    | '/expertises'
+    | '/references'
+  id:
+    | '__root__'
+    | '/'
+    | '/contact'
+    | '/devis'
+    | '/domaines'
+    | '/le-bureau'
+    | '/mentions-legales'
+    | '/politique-de-confidentialite'
+    | '/recrutement'
+    | '/sitemap.xml'
+    | '/expertises/$slug'
+    | '/references/$slug'
+    | '/expertises/'
+    | '/references/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactRoute: typeof ContactRoute
+  DevisRoute: typeof DevisRoute
+  DomainesRoute: typeof DomainesRoute
+  LeBureauRoute: typeof LeBureauRoute
+  MentionsLegalesRoute: typeof MentionsLegalesRoute
+  PolitiqueDeConfidentialiteRoute: typeof PolitiqueDeConfidentialiteRoute
+  RecrutementRoute: typeof RecrutementRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ExpertisesSlugRoute: typeof ExpertisesSlugRoute
+  ReferencesSlugRoute: typeof ReferencesSlugRoute
+  ExpertisesIndexRoute: typeof ExpertisesIndexRoute
+  ReferencesIndexRoute: typeof ReferencesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +209,107 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/devis': {
+      id: '/devis'
+      path: '/devis'
+      fullPath: '/devis'
+      preLoaderRoute: typeof DevisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/domaines': {
+      id: '/domaines'
+      path: '/domaines'
+      fullPath: '/domaines'
+      preLoaderRoute: typeof DomainesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/le-bureau': {
+      id: '/le-bureau'
+      path: '/le-bureau'
+      fullPath: '/le-bureau'
+      preLoaderRoute: typeof LeBureauRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mentions-legales': {
+      id: '/mentions-legales'
+      path: '/mentions-legales'
+      fullPath: '/mentions-legales'
+      preLoaderRoute: typeof MentionsLegalesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politique-de-confidentialite': {
+      id: '/politique-de-confidentialite'
+      path: '/politique-de-confidentialite'
+      fullPath: '/politique-de-confidentialite'
+      preLoaderRoute: typeof PolitiqueDeConfidentialiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recrutement': {
+      id: '/recrutement'
+      path: '/recrutement'
+      fullPath: '/recrutement'
+      preLoaderRoute: typeof RecrutementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/expertises/': {
+      id: '/expertises/'
+      path: '/expertises'
+      fullPath: '/expertises/'
+      preLoaderRoute: typeof ExpertisesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/expertises/$slug': {
+      id: '/expertises/$slug'
+      path: '/expertises/$slug'
+      fullPath: '/expertises/$slug'
+      preLoaderRoute: typeof ExpertisesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/references/': {
+      id: '/references/'
+      path: '/references'
+      fullPath: '/references/'
+      preLoaderRoute: typeof ReferencesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/references/$slug': {
+      id: '/references/$slug'
+      path: '/references/$slug'
+      fullPath: '/references/$slug'
+      preLoaderRoute: typeof ReferencesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactRoute: ContactRoute,
+  DevisRoute: DevisRoute,
+  DomainesRoute: DomainesRoute,
+  LeBureauRoute: LeBureauRoute,
+  MentionsLegalesRoute: MentionsLegalesRoute,
+  PolitiqueDeConfidentialiteRoute: PolitiqueDeConfidentialiteRoute,
+  RecrutementRoute: RecrutementRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ExpertisesSlugRoute: ExpertisesSlugRoute,
+  ReferencesSlugRoute: ReferencesSlugRoute,
+  ExpertisesIndexRoute: ExpertisesIndexRoute,
+  ReferencesIndexRoute: ReferencesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

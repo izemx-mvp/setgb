@@ -1,0 +1,82 @@
+import {
+  AudioLines,
+  Building2,
+  Calculator,
+  CalendarDays,
+  ClipboardList,
+  Columns3,
+  DraftingCompass,
+  Droplets,
+  Fan,
+  FileSearch,
+  Gauge,
+  Hammer,
+  HardHat,
+  House,
+  Landmark,
+  Lightbulb,
+  MapPinned,
+  Network,
+  Route,
+  Ruler,
+  Scale,
+  ScanSearch,
+  SearchCheck,
+  Trees,
+  Warehouse,
+  Waves,
+  Waypoints,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
+
+// Explicit map (instead of lucide's dynamic import) so only the icons in use are bundled.
+const icons: Record<string, LucideIcon> = {
+  AudioLines,
+  Building2,
+  Calculator,
+  CalendarDays,
+  ClipboardList,
+  Columns3,
+  DraftingCompass,
+  Droplets,
+  Fan,
+  FileSearch,
+  Gauge,
+  Hammer,
+  HardHat,
+  House,
+  Landmark,
+  Lightbulb,
+  MapPinned,
+  Network,
+  Route,
+  Ruler,
+  Scale,
+  ScanSearch,
+  SearchCheck,
+  Trees,
+  Warehouse,
+  Waves,
+  Waypoints,
+  Zap,
+  // Reference categories
+  Structure: Columns3,
+  "VRD & hydraulique": Waves,
+  Bâtiment: Building2,
+  Pilotage: Gauge,
+  // Client types
+  "Maîtres d'ouvrage publics": Landmark,
+  "Collectivités territoriales": MapPinned,
+  Promoteurs: Building2,
+  Architectes: DraftingCompass,
+  "Entreprises de travaux": HardHat,
+  Particuliers: House,
+};
+
+export const hasIcon = (name: string) => name in icons;
+
+export function Icon({ name, size = 22 }: { name: string; size?: number }) {
+  const Component = icons[name] ?? Ruler;
+  return <Component aria-hidden="true" size={size} strokeWidth={1.6} />;
+}
