@@ -1,2 +1,6 @@
-- [ ] Complete the French showcase website and verify the main visitor flows.
-- [ ] Add `public/sitemap.xml` after the public domain is known; no public domain is configured yet.
+- [x] Complete the French showcase website and verify the main visitor flows.
+- [x] Serve `/sitemap.xml` (generated from the data files).
+- [ ] Connect a delivery service in `src/lib/submitForm.ts`: the forms only log to the console today.
+- [ ] Generate the photos listed in `IMAGE-PROMPTS.md`.
+- [ ] Validate the sample content marked `CONTENU EXEMPLE À REMPLACER` (stats, references, jobs).
+- [ ] Fill in the WhatsApp mobile number, RC and ICE in `src/config/site.ts`.
