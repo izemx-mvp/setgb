@@ -71,5 +71,9 @@ export const site = {
 
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 export const whatsappUrl = `https://wa.me/${site.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(site.whatsappMessage)}`;
-export const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`;
-export const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(site.address)}&hl=fr&output=embed`;
+// Official Google Business Profile of S.E.T.G.B MAROC.
+export const mapUrl = "https://maps.app.goo.gl/oDDZ8s3haYadebjMA";
+export const mapEmbedUrl =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3306.062151828654!2d-5.00118192428393!3d34.042276773161326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd9f8b3ddef920b5%3A0x8cccde817b5cdb85!2ssetgb%20maroc!5e0!3m2!1sfr!2sma!4v1797352619131!5m2!1sfr!2sma";
+/** Office coordinates, taken from the Google Business Profile embed. */
+export const geo = { latitude: 34.0422768, longitude: -5.0011819 };

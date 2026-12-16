@@ -8,6 +8,9 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./home.css";
+@import "./pages.css";
+@import "./effects.css";
 
 @custom-variant dark (&:is(.dark *));
 

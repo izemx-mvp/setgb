@@ -6,3 +6,6 @@ export const pageImages = {
   tools: "/images/le-bureau/outils.webp",
   recruitment: "/images/recrutement/equipe.webp",
 };
+
+/** One photo per domain (prompts in SETGB-domaines-image-prompts.md), 1200 × 900. */
+export const domainImage = (slug: string) => `/images/domaines/${slug}.webp`;

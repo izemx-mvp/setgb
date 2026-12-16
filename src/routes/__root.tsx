@@ -12,6 +12,9 @@ import { useEffect, type ReactNode } from "react";
 import { BlueprintMotif } from "@/components/blueprint";
 import { MotionProvider } from "@/components/motion";
 import { NotFoundPage } from "@/components/not-found-page";
+import { SmoothScroll } from "@/components/home/smooth-scroll";
+import { PointerEffects } from "@/components/pointer-effects";
+import { RouteTransition } from "@/components/route-transition";
 import { SiteLayout } from "@/components/site-layout";
 import { site } from "@/config/site";
 import appCss from "../styles.css?url";
@@ -103,6 +106,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <MotionProvider>
+        <SmoothScroll />
+        <PointerEffects />
+        <RouteTransition />
         <SiteLayout>
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />

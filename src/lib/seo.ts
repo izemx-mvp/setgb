@@ -1,4 +1,4 @@
-import { site } from "@/config/site";
+import { geo, mapUrl, site } from "@/config/site";
 
 export const absoluteUrl = (path: string) =>
   `${site.siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
@@ -21,6 +21,8 @@ const localBusiness = {
     addressLocality: site.city,
     addressCountry: "MA",
   },
+  geo: { "@type": "GeoCoordinates", ...geo },
+  hasMap: mapUrl,
   areaServed: site.serviceArea.map((name) => ({ "@type": "AdministrativeArea", name })),
   openingHoursSpecification: [
     {
