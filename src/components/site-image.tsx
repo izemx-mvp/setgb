@@ -1,5 +1,6 @@
-import availableImages from "virtual:site-images";
+import { useState } from "react";
 import { Icon } from "@/components/icons";
+import { availableImages } from "@/data/available-images";
 
 const available = new Set(availableImages);
 
@@ -23,7 +24,9 @@ export function SiteImage({
   className?: string;
   priority?: boolean;
 }) {
-  if (hasImage(src)) {
+  // Safety net: a listed photo that fails to load still falls back to the placeholder.
+  const [failed, setFailed] = useState(false);
+  if (hasImage(src) && !failed) {
     return (
       <div className={`site-image ${className}`}>
         <img
@@ -34,6 +37,7 @@ export function SiteImage({
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
           decoding="async"
+          onError={() => setFailed(true)}
         />
       </div>
     );
