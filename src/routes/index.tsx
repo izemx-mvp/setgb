@@ -30,7 +30,6 @@ export const Route = createFileRoute("/")({
     });
     return {
       ...seo,
-      // The hero photo is the largest element above the fold: fetch it before the CSS settles.
       links: [
         ...(seo.links ?? []),
         { rel: "preload", as: "image", href: pageImages.homeHero, fetchPriority: "high" },
